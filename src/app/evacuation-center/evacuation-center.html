@@ -1,0 +1,94 @@
+<div class="container">
+<div class="row">
+<h1 style="margin: 20px; text-align: center">{{ title() }}</h1>
+<!-- ADDING AREA -->
+<div class="row">
+<input type="text" style="margin-bottom: 5px; width: 20%"
+[value]="centerName()"
+(input)="centerName.set($any($event.target).value)"
+placeholder="Evac Center Name">
+<input type="text" style="margin-bottom: 5px; width: 20%"
+[value]="barangay()"
+(input)="barangay.set($any($event.target).value)"
+placeholder="Barangay">
+<input type="number" style="margin-bottom: 5px; width: 20%"
+[value]="capacity()"
+(input)="capacity.set($any($event.target).valueAsNumber)"
+placeholder="Capacity">
+<input type="number" style="margin-bottom: 5px; width: 20%"
+[value]="currentPopulation()"
+(input)="currentPopulation.set($any($event.target).valueAsNumber)"
+placeholder="Current # of Evacuees">
+<input type="text" style="margin-bottom: 5px; width: 20%"
+[value]="status()"
+(input)="status.set($any($event.target).value)"
+placeholder="Status (Open/Full/Maintenance)">
+</div>
+<button class="btn btn-primary" (click)="addEvacCenter()">Add Evacuation
+Center</button>
+</div>
+<hr>
+<div class="row">
+<table>
+
+<tr>
+<th scope="col">Name</th>
+<th scope="col">Barangay</th>
+<th scope="col">Capacity</th>
+<th scope="col">Current Evacuees</th>
+<th scope="col">Status</th>
+</tr>
+<tr *ngFor = "let center of centers">
+<td>
+<input type="text"
+[value]="center.name"
+
+(input)="center.name = $any($event.target).value"
+
+>
+</td>
+<td>
+<input type="text"
+[value]="center.barangay"
+
+(input)="center.barangay = $any($event.target).value"
+
+>
+</td>
+<td>
+<input type="number"
+[value]="center.capacity"
+
+(input)="center.capacity = $any($event.target).valueAsNumber"
+
+>
+</td>
+<td>
+<input type="number"
+[value]="center.pop"
+
+(input)="center.pop = $any($event.target).valueAsNumber"
+
+>
+</td>
+<td>
+<input type="text"
+[value]="center.status"
+
+(input)="center.status = $any($event.target).value"
+
+>
+</td>
+<button class="btn btn-dark" style="margin-right: 4px"
+(click)="updateEvacCenter(center.id, center.name, center.barangay,
+center.capacity, center.pop, center.status)"
+>Update</button>
+
+<button class="btn btn-dark"
+(click)="deleteEvacCenter(center.id)"
+>Remove</button>
+
+</tr>
+</table>
+</div>
+</div>

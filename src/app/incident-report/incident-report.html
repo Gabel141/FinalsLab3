@@ -1,0 +1,83 @@
+<div class="container">
+<div class="row">
+<h1 style="margin: 20px; text-align: center">{{ title() }}</h1>
+<!-- ADDING AREA -->
+<div class="row">
+<input type="text" style="margin-bottom: 5px; width: 20%"
+[value]="date()"
+(input)="date.set($any($event.target).value)"
+placeholder="Date">
+<input type="text" style="margin-bottom: 5px; width: 20%"
+[value]="location()"
+(input)="location.set($any($event.target).value)"
+placeholder="Location">
+<input type="text" style="margin-bottom: 5px; width: 20%"
+[value]="incidentType()"
+(input)="incidentType.set($any($event.target).value)"
+placeholder="Incident Type">
+<input type="text" style="margin-bottom: 5px; width: 20%"
+[value]="damageLevel()"
+(input)="damageLevel.set($any($event.target).value)"
+placeholder="Damage Level (Minor/Moderate/Severe)">
+<input type="text" style="margin-bottom: 5px; width: 20%"
+[value]="remarks()"
+(input)="remarks.set($any($event.target).value)"
+placeholder="Remarks">
+</div>
+<button class="btn btn-primary" (click)="addIncident()">Add Incident Record</button>
+</div>
+<hr>
+<div class="row">
+<table>
+<tr>
+
+<th scope="col">Date</th>
+<th scope="col">Location</th>
+<th scope="col">Incident Type</th>
+<th scope="col">Damage Level</th>
+<th scope="col">Remarks</th>
+</tr>
+<tr *ngFor = "let incident of incidents">
+<td>
+<input type=text
+[value]="incident.date"
+(input)="incident.date = $any($event.target).value"
+>
+</td>
+<td>
+<input type=text
+[value]="incident.location"
+(input)="incident.location = $any($event.target).value"
+>
+</td>
+<td>
+<input type=text
+[value]="incident.type"
+(input)="incident.type = $any($event.target).value"
+>
+</td>
+<td>
+<input type=text
+[value]="incident.level"
+(input)="incident.level = $any($event.target).value"
+>
+</td>
+<td>
+<input type=text
+[value]="incident.remarks"
+(input)="incident.remarks = $any($event.target).value"
+>
+</td>
+<button class="btn btn-dark" style="margin-right: 4px"
+(click)="updateIncident(incident.id, incident.date, incident.location,
+incident.type, incident.level, incident.remarks)"
+>Update</button>
+
+<button class="btn btn-dark"
+(click)="deleteIncident(incident.id)"
+>Remove</button>
+</tr>
+
+</table>
+</div>
+</div>

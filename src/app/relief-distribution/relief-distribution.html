@@ -1,0 +1,94 @@
+<div class="container">
+<div class="row">
+<h1 style="margin: 20px; text-align: center">{{ title() }}</h1>
+<!-- ADDING AREA -->
+<div class="row">
+<input type="text" style="margin-bottom: 5px; width: 20%"
+[value]="date()"
+(input)="date.set($any($event.target).value)"
+placeholder="Date">
+<input type="text" style="margin-bottom: 5px; width: 20%"
+[value]="barangay()"
+(input)="barangay.set($any($event.target).value)"
+placeholder="Barangay">
+<input type="number" style="margin-bottom: 5px; width: 20%"
+[value]="numberOfFamilies()"
+(input)="numberOfFamilies.set($any($event.target).valueAsNumber)"
+placeholder="Number of Families">
+<input type="text" style="margin-bottom: 5px; width: 20%"
+[value]="reliefItems()"
+(input)="reliefItems.set($any($event.target).value)"
+placeholder="Relief Items">
+<input type="text" style="margin-bottom: 5px; width: 20%"
+[value]="distributedBy()"
+(input)="distributedBy.set($any($event.target).value)"
+placeholder="Distributor">
+</div>
+<button class="btn btn-primary" (click)="addDist()">Add Relief-Distribution
+Record</button>
+</div>
+<hr>
+<div class="row">
+<table>
+
+<tr>
+<th scope="col">Date</th>
+<th scope="col">Barangay</th>
+<th scope="col">Number of Families</th>
+<th scope="col">Relief Items</th>
+<th scope="col">Distributor</th>
+</tr>
+<tr *ngFor = "let dist of dists">
+<td>
+<input type="text"
+[value]="dist.date"
+
+(input)="dist.date = $any($event.target).value"
+
+>
+</td>
+<td>
+<input type="text"
+[value]="dist.barangay"
+
+(input)="dist.barangay = $any($event.target).value"
+
+>
+</td>
+<td>
+<input type="number"
+[value]="dist.families"
+
+(input)="dist.families = $any($event.target).valueAsNumber"
+
+>
+</td>
+<td>
+<input type="text"
+[value]="dist.items"
+
+(input)="dist.items = $any($event.target).value"
+
+>
+</td>
+<td>
+<input type="text"
+[value]="dist.distributor"
+
+(input)="dist.distributor = $any($event.target).value"
+
+>
+</td>
+<button class="btn btn-dark" style="margin-right: 4px"
+(click)="updateDist(dist.id, dist.date, dist.barangay,
+dist.families, dist.items, dist.distributor)"
+>Update</button>
+
+<button class="btn btn-dark"
+(click)="deleteDist(dist.id)"
+>Remove</button>
+
+</tr>
+</table>
+</div>
+</div>
